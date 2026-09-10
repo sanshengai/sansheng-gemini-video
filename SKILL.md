@@ -27,7 +27,7 @@ description: Use when 用户要用 Gemini 原生多模态联合分析本地或�
 
 1. **能直读就不下载** -- Gemini 官方只承诺公共 YouTube URL 可直接作为视频输入；其他网页 URL 不冒充可直读。
 2. **整段原生理解** -- 下载只是取材，分析仍把完整媒体交给 Gemini，不以抽帧替代视听时序。
-3. **凭证必须显式** -- 默认不读取浏览器 Cookie。微信授权只由用户运行 `wechat_auth.py` 隐藏粘贴一次并用 Windows DPAPI 保存；失效只提示，不自动打开微信/浏览器。配置 `AI_DOUYIN_API_KEY` 视为允许把对应短视频链接发送给该解析服务。
+3. **凭证必须显式** -- 默认不读取浏览器 Cookie。微信授权由用户显式提供：Windows 可运行 `python scripts/wechat_auth.py` 隐藏粘贴并用 DPAPI 保存；macOS/Linux 使用 `GEMINI_VIDEO_YUANBAO_COOKIE_FILE` 指向本人创建、权限为 600 的本地凭证文件，或当前进程的 `GEMINI_VIDEO_YUANBAO_COOKIE`；失效只提示，不自动打开微信/浏览器。配置 `AI_DOUYIN_API_KEY` 视为允许把对应短视频链接发送给该解析服务。
 
 ## 快速命令
 
@@ -84,7 +84,7 @@ python scripts/analyze_video.py <本地绝对路径|在线视频URL>
 - Vertex Express：`GEMINI_VERTEX_PROJECT`，可选 `GEMINI_VERTEX_LOCATION`。
 - 模型/inline 上限：`GEMINI_MODEL`、`GEMINI_INLINE_MAX_MB`。
 - 短视频解析代理（可选降级）：`AI_DOUYIN_API_KEY`、`AI_DOUYIN_API_BASE`。
-- 微信后台授权：推荐 `python scripts/wechat_auth.py`（Windows DPAPI）；CI/非 Windows 可显式用 `GEMINI_VIDEO_YUANBAO_COOKIE` / `GEMINI_VIDEO_YUANBAO_COOKIE_FILE`。
+- 微信后台授权：macOS/Linux 使用受限本地文件 `GEMINI_VIDEO_YUANBAO_COOKIE_FILE`（权限 600）或进程变量；Windows 可用 `python scripts/wechat_auth.py`（DPAPI）。两平台也都支持显式 `GEMINI_VIDEO_YUANBAO_COOKIE` / `GEMINI_VIDEO_YUANBAO_COOKIE_FILE`。
 - 微信本地服务（仅末级兜底）：`GEMINI_VIDEO_WECHAT_API_BASE`，默认 `http://127.0.0.1:2022`。
 
 不要打印、落盘或回传任何 key、Cookie、签名下载 URL。
@@ -117,7 +117,7 @@ python scripts/analyze_video.py <本地绝对路径|在线视频URL>
 |---|---|
 | `scripts/analyze_video.py` | URL/本地源 → Gemini 分析主入口 |
 | `scripts/source_resolver.py` | URL 平台识别、下载路由、微信后台解析与本地兜底 |
-| `scripts/wechat_auth.py` | 元宝 Cookie 一次性授权与 Windows DPAPI 凭证存储 |
+| `scripts/wechat_auth.py` | Windows 专用元宝 Cookie 一次性授权与 DPAPI 存储；macOS/Linux 不运行此入口 |
 | `scripts/batch_eval.py` | 本地文件夹逐段验收与汇总 |
 | `scripts/setup_check.py` | Gemini、ffmpeg、yt-dlp、微信后台授权/本地兜底体检 |
 | `references/url-sources.md` | URL 下载路由、Cookie 与平台限制 |
