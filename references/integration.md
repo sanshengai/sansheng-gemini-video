@@ -15,8 +15,9 @@ It still does not edit or publish video.
 import sys
 from pathlib import Path
 
-# point at this skill's scripts dir
-sys.path.insert(0, str(Path.home() / ".claude" / "skills" / "sansheng-gemini-video" / "scripts"))
+# point at this skill's scripts dir (adjust to wherever you installed/symlinked it,
+# e.g. via the plugin marketplace, or a clone+symlink into another agent's skills dir)
+sys.path.insert(0, "/path/to/sansheng-gemini-video/scripts")
 from analyze_video import analyze_one
 
 result = analyze_one(
@@ -26,7 +27,7 @@ result = analyze_one(
     fps=None,               # 0.2-0.5 for screen recordings; 1.0 for talking-head
     media_resolution="low", # bump to "high" only to read small on-screen text
     auto_compress=True,     # ffmpeg-compress local files above the inline size cap
-    download_provider="auto", # auto / yt-dlp / ai-douyin / wechat-local
+    download_provider="auto", # auto / yt-dlp / ai-douyin / wechat-yuanbao / wechat-local
     download_dir=None,      # None = temporary download deleted after analysis
     keep_download=False,
     cookies=None,           # explicit only; absolute cookies.txt path

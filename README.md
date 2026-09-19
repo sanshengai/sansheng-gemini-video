@@ -118,7 +118,7 @@ pip install requests            # 唯一必需第三方依赖(裸 REST,不用 SD
 pip install -U yt-dlp
 cp .env.example .env            # 然后填 key(见下)
 python scripts/setup_check.py   # 环境 / key 健康检查
-python scripts/analyze_video.py "C:\path\to\clip.mp4"
+python scripts/analyze_video.py "/path/to/clip.mp4"
 python scripts/analyze_video.py "https://www.bilibili.com/video/BV..."
 # 微信视频号首次使用才需做一次隐藏输入授权，之后同样直接传链接：
 python scripts/wechat_auth.py

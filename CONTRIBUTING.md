@@ -1,25 +1,26 @@
 # Contributing
 
-Thanks for your interest! This repo is a collection of Claude Code skills, one
-per subdirectory under `skills/`.
+Thanks for your interest! This repo holds a single Claude Code skill,
+`sansheng-gemini-video`, with `SKILL.md` at the repo root.
 
 ## Setup
 
 ```bash
 git clone https://github.com/sanshengai/sansheng-gemini-video.git
-cd sansheng-skills
+cd sansheng-gemini-video
 git config core.hooksPath .githooks   # enable the redact-guard pre-commit hook
 ```
 
-## Adding or changing a skill
+## Changing the skill
 
-- Each skill lives in `skills/<name>/` with its own `SKILL.md` (the skill
-  definition, with a `name` + `description` frontmatter) and a short `README.md`.
+- The skill definition is `SKILL.md` (with a `name` + `description`
+  frontmatter) at the repo root, alongside `references/`, `scripts/`, and a
+  short `README.md`.
 - Keep secrets out of the code: read keys from environment variables and ship a
   `.env.example` (names only). Read data paths from an env var, not a hard-coded
   absolute path.
-- If a skill has tests, run them before opening a PR (e.g. `pytest` inside the
-  skill's `scripts/` directory).
+- If the skill has tests, run them before opening a PR (e.g. `pytest` inside
+  `scripts/`).
 
 ## Pull requests
 

@@ -45,7 +45,7 @@ python scripts/analyze_video.py "<URL>"
 默认不读取浏览器 Cookie。只有用户明确要求使用登录态时才传：
 
 ```powershell
-python scripts/analyze_video.py "<URL>" --cookies "C:\绝对路径\cookies.txt"
+python scripts/analyze_video.py "<URL>" --cookies "<绝对路径>/cookies.txt"
 python scripts/analyze_video.py "<URL>" --cookies-from-browser chrome
 ```
 

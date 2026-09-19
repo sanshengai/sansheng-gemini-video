@@ -120,7 +120,7 @@ pip install requests            # the only required third-party dependency (raw 
 pip install -U yt-dlp
 cp .env.example .env            # then set your key (see below)
 python scripts/setup_check.py   # environment / key health check
-python scripts/analyze_video.py "C:\path\to\clip.mp4"
+python scripts/analyze_video.py "/path/to/clip.mp4"
 python scripts/analyze_video.py "https://www.bilibili.com/video/BV..."
 # One-time WeChat Channels authorization; later runs stay headless:
 python scripts/wechat_auth.py

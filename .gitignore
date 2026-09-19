@@ -1,6 +1,7 @@
 # --- secrets (never commit real keys) ---
 .env
 *.env
+.env.bak*
 !.env.example
 
 # --- user's book/distill data (copyright originals + local outputs) ---
